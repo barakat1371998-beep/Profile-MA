@@ -1,0 +1,252 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Abdelrahman Barakat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio website of Abdelrahman Barakat, a teacher from Egypt studying Learning Design and Technology at Asia Pacific University. Three pages: Home, About (summary and CV) and Projects (uploaded assignment files). Clean academic portfolio with a top menu and a table of contents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Layout: sticky top menu, one page visible at a time (Home / About / Projects), reading column 1040px. */
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --ink:#13232a; --muted:#566871; --line:#d9e1e2;
+    --accent:#0b6b73; --accent-ink:#ffffff; --accent-soft:#dff0f0; --warm:#c8892b;
+    --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+    --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1a1e; --surface:#162429; --ink:#e8f0f1; --muted:#9db1b7; --line:#2a3d43;
+      --accent:#5ec4cc; --accent-ink:#0b1a1d; --accent-soft:#1b3438; --warm:#e0a850; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1a1e; --surface:#162429; --ink:#e8f0f1; --muted:#9db1b7; --line:#2a3d43;
+    --accent:#5ec4cc; --accent-ink:#0b1a1d; --accent-soft:#1b3438; --warm:#e0a850; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .in{max-width:1040px;margin:0 auto}
+
+  header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+  header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+  .brand{font-family:var(--font-display);font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  nav{display:flex;gap:4px}
+  nav a{padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--muted);font-weight:600}
+  nav a:hover{background:var(--accent-soft);color:var(--ink)}
+  nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+
+  main{padding-block:32px 56px}
+  .page{display:none}
+  .page.on{display:block}
+  .eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+  .lead{font-size:1.2rem;color:var(--muted);max-width:60ch;margin:14px 0 0}
+
+  /* home */
+  .hero{padding-block:28px 12px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:40px}
+  .hero>*{grid-column:1}
+  .hero>.photo{grid-column:2;grid-row:1/span 3;align-self:center;margin:0;text-align:center}
+  @media (max-width:700px){.hero{grid-template-columns:1fr}.hero>.photo{grid-column:1;grid-row:auto;order:-1;margin-bottom:18px}}
+  .photo img,.photo .ph{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+  .photo .ph{display:flex;align-items:center;justify-content:center;margin:0 auto;background:var(--accent-soft);color:var(--accent);font-family:var(--font-display);font-size:3.4rem;font-weight:700}
+  .photo img{display:block;margin:0 auto}
+  .avatar2{float:right;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 0 12px 18px;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+  .toc-title{margin:44px 0 14px;font-size:1.4rem}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .toc a{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+  .toc a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .toc b{font-family:var(--font-display);font-size:1.25rem}
+  .toc span{color:var(--muted);font-size:.98rem}
+  .toc i{font-style:normal;color:var(--accent);font-weight:600;margin-top:6px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;margin-top:26px}
+  @media (max-width:760px){.about{grid-template-columns:1fr;gap:20px}}
+  .side{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start}
+  @media (max-width:760px){.side{position:static}}
+  .side p{margin:0 0 8px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .side button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-left:3px solid var(--line);color:var(--muted);font:inherit;cursor:pointer}
+  .side button:hover{color:var(--ink);border-left-color:var(--accent)}
+  .sec{margin-bottom:38px;scroll-margin-top:90px}
+  .sec h2{font-size:1.6rem;margin-bottom:10px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+  .fact{padding:14px 16px;border:1px solid var(--line);background:var(--surface);border-radius:10px}
+  .fact small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+  .fact b{font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+  .chips li{padding:6px 14px;border-radius:99px;background:var(--accent-soft);font-weight:600;font-size:.95rem}
+
+  /* buttons + forms */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.small{padding:6px 12px;font-size:.9rem}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .cvbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+  .cvbox .t{flex:1;min-width:180px}
+  .admin{margin-top:20px;padding:18px;border:1px solid var(--warm);border-radius:12px;background:var(--surface)}
+  .admin h3{font-size:1.1rem;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:600px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+  input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+  textarea{min-height:84px;resize:vertical}
+  input[type=file]{width:100%;font:inherit;color:var(--muted)}
+  .row{margin-bottom:12px}
+  .status{min-height:1.4em;margin:10px 0 0;color:var(--muted);font-size:.95rem}
+  .status.err{color:#c0392b}
+
+  /* projects */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:26px}
+  .card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:12px}
+  .card .meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .badge{padding:3px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .course{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+  .card h3{font-size:1.2rem;overflow-wrap:anywhere}
+  .card p{margin:0;color:var(--muted);flex:1;overflow-wrap:anywhere}
+  .card img{width:100%;max-height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .empty{margin-top:26px;padding:34px 20px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--muted)}
+  .empty b{display:block;color:var(--ink);font-family:var(--font-display);font-size:1.2rem;margin-bottom:4px}
+  footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.92rem}
+  @media (prefers-reduced-motion:reduce){.toc a{transition:none}.toc a:hover{transform:none}}
+</style>
+
+<header class="top gut">
+  <div class="in">
+    <a class="brand" href="#home">Abdelrahman Barakat</a>
+    <nav aria-label="Main menu">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About me</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gut">
+<div class="in">
+
+  <!-- PAGE 1: HOME -->
+  <section class="page" id="page-home" aria-labelledby="h-home">
+    <div class="hero">
+      <p class="eyebrow">Pedagogy for Teaching in a Digital Age (102024-ANA) &middot; Asia Pacific University</p>
+      <h1 id="h-home">Hi, I'm Abdelrahman Barakat, a <em>teacher</em> from Egypt.</h1>
+      <p class="lead">I design learning experiences and study how people learn. This site holds my profile, my CV and the assignments I complete during my studies.</p>
+      <figure class="photo">
+        <img id="avatar" src="piccc.jpg" alt="Portrait of Abdelrahman Barakat">
+        <div class="ph" id="phHold" aria-hidden="true" hidden>AB</div>
+        <div id="photoAdmin" hidden style="margin-top:12px">
+          <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="btn ghost small" type="button" id="photoUp">Change my photo</button>
+          <p class="status" id="photoStatus" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+    <h2 class="toc-title">Table of contents</h2>
+    <div class="toc">
+      <a href="#about"><b>About me</b><span>My professional summary, what I study and my CV.</span><i>Open page &rarr;</i></a>
+      <a href="#projects"><b>Projects</b><span>My assignments, each with its file to open or download.</span><i>Open page &rarr;</i></a>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ABOUT -->
+  <section class="page" id="page-about" aria-labelledby="h-about">
+    <p class="eyebrow">About me</p>
+    <h1 id="h-about" style="font-size:clamp(2rem,5vw,3rem)">A teacher who is also a student of learning</h1>
+    <div class="about">
+      <aside class="side" aria-label="On this page">
+        <p>On this page</p>
+        <button type="button" data-go="sec-summary">Professional summary</button>
+        <button type="button" data-go="sec-focus">What I study</button>
+        <button type="button" data-go="sec-cv">My CV</button>
+      </aside>
+      <div>
+        <div class="sec" id="sec-summary">
+          <img class="avatar2" id="avatar2" src="piccc.jpg" alt="Portrait of Abdelrahman Barakat">
+          <h2>Professional summary</h2>
+          <p>I am a teacher from Egypt, currently studying Learning Design and Technology at Asia Pacific University in Malaysia. My coursework looks at how different theories of knowledge and learning, such as behaviourism, cognitivism, constructivism and pragmatism, shape teaching, and how technology can support each of them.</p>
+          <div class="facts">
+            <div class="fact"><small>Profession</small><b>Teacher</b></div>
+            <div class="fact"><small>From</small><b>Egypt</b></div>
+            <div class="fact"><small>Module</small><b>Pedagogy for Teaching in a Digital Age (102024-ANA)</b></div>
+            <div class="fact"><small>University</small><b>Asia Pacific University</b></div>
+          </div>
+        </div>
+        <div class="sec" id="sec-focus">
+          <h2>What I study</h2>
+          <p>The topics my assignments cover so far:</p>
+          <ul class="chips">
+            <li>Epistemology</li><li>Learning theories</li><li>Curriculum frameworks</li><li>Digital learning environments</li><li>Game-based learning</li>
+          </ul>
+        </div>
+        <div class="sec" id="sec-cv">
+          <h2>My CV</h2>
+          <div class="cvbox">
+            <div class="t"><b>2026 CV</b><div class="course">Curriculum vitae (PDF)</div></div>
+            <a class="btn" href="2026-CV.pdf" target="_blank" rel="noopener">Open CV</a>
+            <a class="btn ghost" href="2026-CV.pdf" download>Download CV</a>
+          </div>
+          <p class="status" id="cvStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PROJECTS -->
+  <section class="page" id="page-projects" aria-labelledby="h-projects">
+    <p class="eyebrow">Projects</p>
+    <h1 id="h-projects" style="font-size:clamp(2rem,5vw,3rem)">My assignments</h1>
+    <p class="lead">Coursework for Pedagogy for Teaching in a Digital Age (102024-ANA).</p>
+
+    <div class="pgrid">
+      <article class="card">
+        <div class="meta"><span class="badge">Topic 1</span><span class="course">102024-ANA</span></div>
+        <h3>Teaching Scenarios and Epistemological Beliefs</h3>
+        <p>Analyzes two teaching scenarios and evaluates how epistemological beliefs influence the choice of learning theory: Scenario 1, Behaviorism in Digital Learning; and Scenario 2, Constructivism in Blended Learning.</p>
+        <div class="acts"><a class="btn small" href="topic-1.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn ghost small" href="topic-1.pdf" download>Download PDF</a></div>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="badge">Topic 2</span><span class="course">102024-ANA</span></div>
+        <h3>Instructional Activities for Learning Theories</h3>
+        <p>Designs one instructional activity for each traditional learning theory: objectivism, behaviorism, and cognitivism.</p>
+        <div class="acts"><a class="btn small" href="topic-2.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn ghost small" href="topic-2.pdf" download>Download PDF</a></div>
+      </article>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="gut"><div class="in">&copy; Abdelrahman Barakat &middot; Learning Design &amp; Technology, Asia Pacific University</div></footer>
+
+<script>
+(function(){
+  var pages = ['home','about','projects'];
+  function route(){
+    var page = (location.hash || '').slice(1);
+    if (pages.indexOf(page) < 0) page = 'home';
+    pages.forEach(function(name){
+      document.getElementById('page-' + name).classList.toggle('on', name === page);
+    });
+    document.querySelectorAll('nav a').forEach(function(link){
+      if (link.getAttribute('data-nav') === page) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  document.querySelectorAll('[data-go]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var target = document.getElementById(button.getAttribute('data-go'));
+      if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  route();
+})();
+</script>
+
+</body></html>
